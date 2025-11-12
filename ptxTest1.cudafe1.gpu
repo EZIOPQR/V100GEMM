@@ -1,0 +1,1251 @@
+typedef char __nv_bool;
+# 2876 "/usr/local/cuda/bin/../targets/x86_64-linux/include/driver_types.h"
+struct CUstream_st;
+# 57 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+enum cudaDataType_t {
+# 59 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_16F = 2,
+# 60 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_16F = 6,
+# 61 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_16BF = 14,
+# 62 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_16BF,
+# 63 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_32F = 0,
+# 64 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_32F = 4,
+# 65 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_64F = 1,
+# 66 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_64F = 5,
+# 67 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_4I = 16,
+# 68 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_4I,
+# 69 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_4U,
+# 70 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_4U,
+# 71 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_8I = 3,
+# 72 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_8I = 7,
+# 73 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_8U,
+# 74 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_8U,
+# 75 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_16I = 20,
+# 76 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_16I,
+# 77 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_16U,
+# 78 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_16U,
+# 79 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_32I = 10,
+# 80 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_32I,
+# 81 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_32U,
+# 82 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_32U,
+# 83 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_64I = 24,
+# 84 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_64I,
+# 85 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_64U,
+# 86 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_C_64U,
+# 87 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_8F_E4M3,
+# 88 "/usr/local/cuda/bin/../targets/x86_64-linux/include/library_types.h"
+CUDA_R_8F_E5M2};
+# 4217 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.h"
+struct __half;
+# 93 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+enum cublasStatus_t {
+# 94 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_SUCCESS,
+# 95 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_NOT_INITIALIZED,
+# 96 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_ALLOC_FAILED = 3,
+# 97 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_INVALID_VALUE = 7,
+# 98 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_ARCH_MISMATCH,
+# 99 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_MAPPING_ERROR = 11,
+# 100 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_EXECUTION_FAILED = 13,
+# 101 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_INTERNAL_ERROR,
+# 102 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_NOT_SUPPORTED,
+# 103 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_STATUS_LICENSE_ERROR};
+# 112 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+enum cublasOperation_t {
+# 113 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_OP_N,
+# 114 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_OP_T,
+# 115 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_OP_C,
+# 116 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_OP_HERMITAN = 2,
+# 117 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_OP_CONJG};
+# 125 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+enum cublasGemmAlgo_t {
+# 126 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_DFALT = (-1),
+# 127 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_DEFAULT = (-1),
+# 128 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO0,
+# 129 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO1,
+# 130 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO2,
+# 131 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO3,
+# 132 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO4,
+# 133 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO5,
+# 134 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO6,
+# 135 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO7,
+# 136 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO8,
+# 137 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO9,
+# 138 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO10,
+# 139 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO11,
+# 140 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO12,
+# 141 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO13,
+# 142 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO14,
+# 143 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO15,
+# 144 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO16,
+# 145 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO17,
+# 146 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO18,
+# 147 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO19,
+# 148 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO20,
+# 149 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO21,
+# 150 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO22,
+# 151 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO23,
+# 152 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_DEFAULT_TENSOR_OP = 99,
+# 153 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_DFALT_TENSOR_OP = 99,
+# 154 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO0_TENSOR_OP,
+# 155 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO1_TENSOR_OP,
+# 156 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO2_TENSOR_OP,
+# 157 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO3_TENSOR_OP,
+# 158 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO4_TENSOR_OP,
+# 159 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO5_TENSOR_OP,
+# 160 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO6_TENSOR_OP,
+# 161 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO7_TENSOR_OP,
+# 162 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO8_TENSOR_OP,
+# 163 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO9_TENSOR_OP,
+# 164 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO10_TENSOR_OP,
+# 165 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO11_TENSOR_OP,
+# 166 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO12_TENSOR_OP,
+# 167 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO13_TENSOR_OP,
+# 168 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO14_TENSOR_OP,
+# 169 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_GEMM_ALGO15_TENSOR_OP};
+# 173 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+enum cublasMath_t {
+# 174 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_DEFAULT_MATH,
+# 177 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_TENSOR_OP_MATH,
+# 181 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_PEDANTIC_MATH,
+# 184 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_TF32_TENSOR_OP_MATH,
+# 188 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_MATH_DISALLOW_REDUCED_PRECISION_REDUCTION = 16};
+# 201 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+enum cublasComputeType_t {
+# 202 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_16F = 64,
+# 203 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_16F_PEDANTIC,
+# 204 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_32F = 68,
+# 205 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_32F_PEDANTIC,
+# 206 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_32F_FAST_16F = 74,
+# 207 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_32F_FAST_16BF,
+# 208 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_32F_FAST_TF32 = 77,
+# 209 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_64F = 70,
+# 210 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_64F_PEDANTIC,
+# 211 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_32I,
+# 212 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cublas_api.h"
+CUBLAS_COMPUTE_32I_PEDANTIC};
+# 85 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+enum _ZN2nv6target6detail11sm_selectorE {
+# 86 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_35E = 35ULL,
+# 86 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_37E = 37ULL,
+# 87 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_50E = 50ULL,
+# 87 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_52E = 52ULL,
+# 87 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_53E,
+# 88 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_60E = 60ULL,
+# 88 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_61E,
+# 88 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_62E,
+# 89 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_70E = 70ULL,
+# 89 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_72E = 72ULL,
+# 89 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_75E = 75ULL,
+# 90 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_80E = 80ULL,
+# 90 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_86E = 86ULL,
+# 90 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_87E,
+# 91 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_89E = 89ULL,
+# 91 "/usr/local/cuda/bin/../targets/x86_64-linux/include/nv/target"
+_ZN2nv6target6detail11sm_selector5sm_90E};
+# 214 "/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h" 3
+typedef unsigned long size_t;
+#include "crt/device_runtime.h"
+# 4217 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.h"
+struct __half {
+# 4222 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.h"
+unsigned short __x;} __attribute__((__aligned__(2)));
+# 4771 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.h"
+typedef struct __half half;
+# 308 "/usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h" 3
+typedef unsigned long _ZSt6size_t;
+# 157 "/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/common_functions.h"
+___device__(extern  __no_sc__) __attribute__((__alloc_size__(1))) __attribute__((__malloc__)) __attribute__((__nothrow__)) void *malloc(size_t);
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+# 109 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+___device__(static  __no_sc__) __inline__ enum cudaError __cudaCDP2Malloc(void **, size_t);
+# 242 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+___device__(extern  __no_sc__) const char *__cudaCDP2GetErrorString(enum cudaError);
+# 511 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+___device__(static  __no_sc__) __inline__ const char *_ZN42_INTERNAL_505faaf7_11_ptxTest1_cu_6f4ee62118cudaGetErrorStringE9cudaError(enum cudaError);
+# 591 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+___device__(static  __no_sc__) __inline__ enum cudaError _ZN42_INTERNAL_505faaf7_11_ptxTest1_cu_6f4ee62110cudaMallocEPPvm(void **, size_t);
+#if !defined(__CUDABE__)
+# 153 "/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/common_functions.h"
+ __device_builtin__ ___device__(extern  __no_sc__) int printf(const char *__restrict__, ...);
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+# 173 "/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/device_functions.h"
+ __device_builtin__ ___device__(extern  __no_sc__) void __syncthreads(void);
+#endif
+# 3641 "/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/device_functions.h"
+___device__(extern  __no_sc__) unsigned __cudaPushCallConfiguration(struct dim3, struct dim3, size_t, struct CUstream_st *);
+# 626 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+___device__(static  __no_sc__) __inline__ struct __half _ZN42_INTERNAL_505faaf7_11_ptxTest1_cu_6f4ee62112__float2halfEf(const float);
+# 785 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+___device__(static  __no_sc__) __inline__ float _ZN42_INTERNAL_505faaf7_11_ptxTest1_cu_6f4ee62112__half2floatE6__half(const struct __half);
+# 11 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) int _Z12swizzle_halfii(int, int);
+# 19 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) int _Z13swizzle_floatii(int, int);
+# 28 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) int _Z6swap12i(int);
+# 33 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) int _Z6swap01i(int);
+# 38 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) void _Z11load_a_fragP6__halfS0_ii(half *, half *, int, int);
+# 61 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) void _Z11load_b_fragP6__halfS0_ii(half *, half *, int, int);
+# 84 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) void _Z12store_c_fragPfS_ii(float *, float *, int, int);
+# 121 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) void _Z13mma_m16n16k16P6__halfS0_Pf(half *, half *, float *);
+# 138 "ptxTest1.cu"
+__global__ __var_used__ extern void _Z2k1P6__halfS0_Pf(half *, half *, float *);
+# 148 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+___device__(static  __no_sc__) __inline__ float _ZNK6__halfcvfEv(const struct __half *const);
+# 139 "ptxTest1.cu"
+static  __shared__  __var_used__ half _ZZ2k1P6__halfS0_PfE1a[4096];
+# 140 "ptxTest1.cu"
+static  __shared__  __var_used__ half _ZZ2k1P6__halfS0_PfE1b[4096];
+# 141 "ptxTest1.cu"
+static  __shared__  __var_used__ float _ZZ2k1P6__halfS0_PfE1c[4096];
+#include "common_functions.h"
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+# 109 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+___device__(static  __no_sc__) __inline__ enum cudaError __cudaCDP2Malloc(
+# 109 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+void **p, 
+# 109 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+size_t s){
+# 110 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+{
+# 111 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+return cudaErrorUnknown;
+# 112 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+}}
+# 511 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+___device__(static  __no_sc__) __inline__ const char *_ZN42_INTERNAL_505faaf7_11_ptxTest1_cu_6f4ee62118cudaGetErrorStringE9cudaError(
+# 511 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+enum cudaError error){
+# 512 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+{
+# 513 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+return __cudaCDP2GetErrorString(error);
+# 514 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+}}
+# 591 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+___device__(static  __no_sc__) __inline__ enum cudaError _ZN42_INTERNAL_505faaf7_11_ptxTest1_cu_6f4ee62110cudaMallocEPPvm(
+# 591 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+void **devPtr, 
+# 591 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+size_t size){
+# 592 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+{  void **__T0;
+ size_t __T1;
+# 593 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+return ((__T0 = devPtr) , (void)(__T1 = size)) , (__cudaCDP2Malloc(__T0, __T1));
+# 594 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_device_runtime_api.h"
+}}
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+#if !defined(__CUDABE__)
+#endif
+# 626 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+___device__(static  __no_sc__) __inline__ struct __half _ZN42_INTERNAL_505faaf7_11_ptxTest1_cu_6f4ee62112__float2halfEf(
+# 626 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+const float a){
+# 627 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+{  struct __half __T2;
+# 628 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+ struct __half __cuda_local_var_37467_12_non_const_val;
+# 629 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp" 3
+{
+# 629 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+__asm("{  cvt.rn.f16.f32 %0, %1;}\n" : "=h" (*((unsigned short *)(&__cuda_local_var_37467_12_non_const_val))) : "f" (a));
+# 629 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp" 3
+}
+# 641 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+{
+# 641 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+__T2 = ((*(struct __half *)&__cuda_local_var_37467_12_non_const_val));
+# 641 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+return __T2; }
+# 642 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+}}
+# 785 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+___device__(static  __no_sc__) __inline__ float _ZN42_INTERNAL_505faaf7_11_ptxTest1_cu_6f4ee62112__half2floatE6__half(
+# 785 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+const struct __half a){
+# 786 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+{
+# 787 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+ float __cuda_local_var_37636_11_non_const_val;
+# 788 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp" 3
+{
+# 788 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+__asm("{  cvt.f32.f16 %0, %1;}\n" : "=f" (__cuda_local_var_37636_11_non_const_val) : "h" (*((const unsigned short *)(&a))));
+# 788 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp" 3
+}
+# 793 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+return __cuda_local_var_37636_11_non_const_val;
+# 794 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+}}
+# 11 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) int _Z12swizzle_halfii(
+# 11 "ptxTest1.cu"
+int row, 
+# 11 "ptxTest1.cu"
+int col){
+# 11 "ptxTest1.cu"
+{
+# 12 "ptxTest1.cu"
+ int __cuda_local_var_52556_15_const_g;
+# 13 "ptxTest1.cu"
+ int __cuda_local_var_52557_9_non_const_tmprow;
+# 14 "ptxTest1.cu"
+ int __cuda_local_var_52558_9_non_const_tmpcol;
+# 15 "ptxTest1.cu"
+ int __cuda_local_var_52559_9_non_const_scol;
+# 12 "ptxTest1.cu"
+__cuda_local_var_52556_15_const_g = 8;
+# 13 "ptxTest1.cu"
+__cuda_local_var_52557_9_non_const_tmprow = (row % 8);
+# 14 "ptxTest1.cu"
+__cuda_local_var_52558_9_non_const_tmpcol = (col / 8);
+# 15 "ptxTest1.cu"
+__cuda_local_var_52559_9_non_const_scol = ((__cuda_local_var_52557_9_non_const_tmprow ^ __cuda_local_var_52558_9_non_const_tmpcol) * 8);
+# 16 "ptxTest1.cu"
+return __cuda_local_var_52559_9_non_const_scol;
+# 17 "ptxTest1.cu"
+}}
+# 19 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) int _Z13swizzle_floatii(
+# 19 "ptxTest1.cu"
+int row, 
+# 19 "ptxTest1.cu"
+int col){
+# 19 "ptxTest1.cu"
+{
+# 20 "ptxTest1.cu"
+ int __cuda_local_var_52564_15_const_g;
+# 22 "ptxTest1.cu"
+ int __cuda_local_var_52566_9_non_const_tmprow;
+# 23 "ptxTest1.cu"
+ int __cuda_local_var_52567_9_non_const_tmpcol;
+# 24 "ptxTest1.cu"
+ int __cuda_local_var_52568_9_non_const_scol;
+# 20 "ptxTest1.cu"
+__cuda_local_var_52564_15_const_g = 4;
+# 22 "ptxTest1.cu"
+__cuda_local_var_52566_9_non_const_tmprow = (row % 8);
+# 23 "ptxTest1.cu"
+__cuda_local_var_52567_9_non_const_tmpcol = (col / 4);
+# 24 "ptxTest1.cu"
+__cuda_local_var_52568_9_non_const_scol = ((__cuda_local_var_52566_9_non_const_tmprow ^ __cuda_local_var_52567_9_non_const_tmpcol) * 4);
+# 25 "ptxTest1.cu"
+return __cuda_local_var_52568_9_non_const_scol;
+# 26 "ptxTest1.cu"
+}}
+# 28 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) int _Z6swap12i(
+# 28 "ptxTest1.cu"
+int x){
+# 28 "ptxTest1.cu"
+{
+# 29 "ptxTest1.cu"
+ int __cuda_local_var_52573_9_non_const_mask;
+# 29 "ptxTest1.cu"
+__cuda_local_var_52573_9_non_const_mask = (((x >> 1) ^ (x >> 2)) & 1);
+# 30 "ptxTest1.cu"
+return x ^ ((__cuda_local_var_52573_9_non_const_mask << 1) | (__cuda_local_var_52573_9_non_const_mask << 2));
+# 31 "ptxTest1.cu"
+}}
+# 33 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) int _Z6swap01i(
+# 33 "ptxTest1.cu"
+int x){
+# 33 "ptxTest1.cu"
+{
+# 34 "ptxTest1.cu"
+ int __cuda_local_var_52578_9_non_const_mask;
+# 34 "ptxTest1.cu"
+__cuda_local_var_52578_9_non_const_mask = (((x >> 0) ^ (x >> 1)) & 1);
+# 35 "ptxTest1.cu"
+return x ^ ((__cuda_local_var_52578_9_non_const_mask << 0) | (__cuda_local_var_52578_9_non_const_mask << 1));
+# 36 "ptxTest1.cu"
+}}
+# 38 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) void _Z11load_a_fragP6__halfS0_ii(
+# 38 "ptxTest1.cu"
+half *A, 
+# 38 "ptxTest1.cu"
+half *a_frag, 
+# 38 "ptxTest1.cu"
+int tile_m, 
+# 38 "ptxTest1.cu"
+int tile_k){
+# 38 "ptxTest1.cu"
+{
+# 39 "ptxTest1.cu"
+ int __cuda_local_var_52583_9_non_const_idx;
+# 40 "ptxTest1.cu"
+ int __cuda_local_var_52584_15_const_mask2;
+# 42 "ptxTest1.cu"
+ int __cuda_local_var_52586_15_non_const_rowBias;
+# 43 "ptxTest1.cu"
+ int __cuda_local_var_52587_15_non_const_hlflag;
+# 44 "ptxTest1.cu"
+ int __cuda_local_var_52588_9_non_const_row;
+# 44 "ptxTest1.cu"
+ int __cuda_local_var_52588_14_non_const_col;
+# 39 "ptxTest1.cu"
+__cuda_local_var_52583_9_non_const_idx = ((int)(threadIdx.x));
+# 40 "ptxTest1.cu"
+__cuda_local_var_52584_15_const_mask2 = 3;
+# 42 "ptxTest1.cu"
+__cuda_local_var_52586_15_non_const_rowBias = ((__cuda_local_var_52583_9_non_const_idx & 4) << 1);
+# 43 "ptxTest1.cu"
+__cuda_local_var_52587_15_non_const_hlflag = ((__cuda_local_var_52583_9_non_const_idx & 16) >> 2);
+# 47 "ptxTest1.cu"
+__cuda_local_var_52588_9_non_const_row = (__cuda_local_var_52587_15_non_const_hlflag + (__cuda_local_var_52583_9_non_const_idx & 3));
+# 48 "ptxTest1.cu"
+__cuda_local_var_52588_9_non_const_row = (_Z6swap01i(__cuda_local_var_52588_9_non_const_row));
+# 49 "ptxTest1.cu"
+__cuda_local_var_52588_9_non_const_row += __cuda_local_var_52586_15_non_const_rowBias;
+# 51 "ptxTest1.cu"
+{
+# 51 "ptxTest1.cu"
+ int k;
+# 51 "ptxTest1.cu"
+k = 0;
+# 51 "ptxTest1.cu"
+for (; k < 2; ++k)
+# 51 "ptxTest1.cu"
+{  int __T3;
+ int __T4;
+# 54 "ptxTest1.cu"
+ int __cuda_local_var_52598_13_non_const_srow;
+# 55 "ptxTest1.cu"
+ int __cuda_local_var_52599_13_non_const_scol;
+# 52 "ptxTest1.cu"
+__cuda_local_var_52588_14_non_const_col = (k * 8);
+# 54 "ptxTest1.cu"
+__cuda_local_var_52598_13_non_const_srow = __cuda_local_var_52588_9_non_const_row;
+# 55 "ptxTest1.cu"
+__cuda_local_var_52599_13_non_const_scol = (((__T3 = ((tile_m * 16) + __cuda_local_var_52588_9_non_const_row)) , (void)(__T4 = ((tile_k * 16) + __cuda_local_var_52588_14_non_const_col))) , (_Z12swizzle_halfii(__T3, __T4)));
+# 57 "ptxTest1.cu"
+(*((struct int4 *)(a_frag + __cuda_local_var_52588_14_non_const_col))) = (*((struct int4 *)(A + ((__cuda_local_var_52598_13_non_const_srow * 64) + __cuda_local_var_52599_13_non_const_scol))));
+# 58 "ptxTest1.cu"
+} } 
+# 59 "ptxTest1.cu"
+}}
+# 61 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) void _Z11load_b_fragP6__halfS0_ii(
+# 61 "ptxTest1.cu"
+half *B, 
+# 61 "ptxTest1.cu"
+half *b_frag, 
+# 61 "ptxTest1.cu"
+int tile_n, 
+# 61 "ptxTest1.cu"
+int tile_k){
+# 61 "ptxTest1.cu"
+{
+# 62 "ptxTest1.cu"
+ int __cuda_local_var_52606_9_non_const_idx;
+# 63 "ptxTest1.cu"
+ int __cuda_local_var_52607_15_const_mask2;
+# 65 "ptxTest1.cu"
+ int __cuda_local_var_52609_15_non_const_colBias;
+# 66 "ptxTest1.cu"
+ int __cuda_local_var_52610_9_non_const_hlflag;
+# 67 "ptxTest1.cu"
+ int __cuda_local_var_52611_9_non_const_row;
+# 67 "ptxTest1.cu"
+ int __cuda_local_var_52611_14_non_const_col;
+# 62 "ptxTest1.cu"
+__cuda_local_var_52606_9_non_const_idx = ((int)(threadIdx.x));
+# 63 "ptxTest1.cu"
+__cuda_local_var_52607_15_const_mask2 = 3;
+# 65 "ptxTest1.cu"
+__cuda_local_var_52609_15_non_const_colBias = (__cuda_local_var_52606_9_non_const_idx & 8);
+# 66 "ptxTest1.cu"
+__cuda_local_var_52610_9_non_const_hlflag = ((__cuda_local_var_52606_9_non_const_idx & 16) >> 2);
+# 70 "ptxTest1.cu"
+__cuda_local_var_52611_9_non_const_row = (__cuda_local_var_52610_9_non_const_hlflag + (__cuda_local_var_52606_9_non_const_idx & 3));
+# 71 "ptxTest1.cu"
+__cuda_local_var_52611_9_non_const_row = (_Z6swap12i(__cuda_local_var_52611_9_non_const_row));
+# 72 "ptxTest1.cu"
+__cuda_local_var_52611_9_non_const_row += __cuda_local_var_52609_15_non_const_colBias;
+# 74 "ptxTest1.cu"
+{
+# 74 "ptxTest1.cu"
+ int k;
+# 74 "ptxTest1.cu"
+k = 0;
+# 74 "ptxTest1.cu"
+for (; k < 2; ++k)
+# 74 "ptxTest1.cu"
+{  int __T5;
+ int __T6;
+# 77 "ptxTest1.cu"
+ int __cuda_local_var_52621_13_non_const_srow;
+# 78 "ptxTest1.cu"
+ int __cuda_local_var_52622_13_non_const_scol;
+# 75 "ptxTest1.cu"
+__cuda_local_var_52611_14_non_const_col = (k * 8);
+# 77 "ptxTest1.cu"
+__cuda_local_var_52621_13_non_const_srow = __cuda_local_var_52611_9_non_const_row;
+# 78 "ptxTest1.cu"
+__cuda_local_var_52622_13_non_const_scol = (((__T5 = ((tile_n * 16) + __cuda_local_var_52611_9_non_const_row)) , (void)(__T6 = ((tile_k * 16) + __cuda_local_var_52611_14_non_const_col))) , (_Z12swizzle_halfii(__T5, __T6)));
+# 80 "ptxTest1.cu"
+(*((struct int4 *)(b_frag + __cuda_local_var_52611_14_non_const_col))) = (*((struct int4 *)(B + ((__cuda_local_var_52621_13_non_const_srow * 64) + __cuda_local_var_52622_13_non_const_scol))));
+# 81 "ptxTest1.cu"
+} } 
+# 82 "ptxTest1.cu"
+}}
+# 84 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) void _Z12store_c_fragPfS_ii(
+# 84 "ptxTest1.cu"
+float *C, 
+# 84 "ptxTest1.cu"
+float *c_frag, 
+# 84 "ptxTest1.cu"
+int tile_m, 
+# 84 "ptxTest1.cu"
+int tile_n){
+# 84 "ptxTest1.cu"
+{
+# 85 "ptxTest1.cu"
+ int __cuda_local_var_52629_9_non_const_idx;
+# 86 "ptxTest1.cu"
+ int __cuda_local_var_52630_9_non_const_logical_row;
+# 86 "ptxTest1.cu"
+ int __cuda_local_var_52630_22_non_const_logical_col;
+# 88 "ptxTest1.cu"
+ int __cuda_local_var_52632_9_non_const_row_bias1;
+# 89 "ptxTest1.cu"
+ int __cuda_local_var_52633_9_non_const_row_bias2;
+# 90 "ptxTest1.cu"
+ int __cuda_local_var_52634_9_non_const_row_bias3;
+# 93 "ptxTest1.cu"
+ int __cuda_local_var_52637_9_non_const_col_bias1;
+# 94 "ptxTest1.cu"
+ int __cuda_local_var_52638_9_non_const_col_bias3;
+# 85 "ptxTest1.cu"
+__cuda_local_var_52629_9_non_const_idx = ((int)(threadIdx.x));
+# 88 "ptxTest1.cu"
+__cuda_local_var_52632_9_non_const_row_bias1 = ((__cuda_local_var_52629_9_non_const_idx & 1) << 1);
+# 89 "ptxTest1.cu"
+__cuda_local_var_52633_9_non_const_row_bias2 = ((__cuda_local_var_52629_9_non_const_idx & 16) >> 2);
+# 90 "ptxTest1.cu"
+__cuda_local_var_52634_9_non_const_row_bias3 = ((__cuda_local_var_52629_9_non_const_idx & 4) << 1);
+# 91 "ptxTest1.cu"
+__cuda_local_var_52630_9_non_const_logical_row = ((__cuda_local_var_52632_9_non_const_row_bias1 + __cuda_local_var_52633_9_non_const_row_bias2) + __cuda_local_var_52634_9_non_const_row_bias3);
+# 93 "ptxTest1.cu"
+__cuda_local_var_52637_9_non_const_col_bias1 = ((__cuda_local_var_52629_9_non_const_idx & 2) << 1);
+# 94 "ptxTest1.cu"
+__cuda_local_var_52638_9_non_const_col_bias3 = (__cuda_local_var_52629_9_non_const_idx & 8);
+# 95 "ptxTest1.cu"
+__cuda_local_var_52630_22_non_const_logical_col = (__cuda_local_var_52637_9_non_const_col_bias1 + __cuda_local_var_52638_9_non_const_col_bias3);
+# 104 "ptxTest1.cu"
+{
+# 104 "ptxTest1.cu"
+ int m;
+# 104 "ptxTest1.cu"
+m = 0;
+# 104 "ptxTest1.cu"
+for (; m < 2; ++m)
+# 104 "ptxTest1.cu"
+{  int __T7;
+ int __T8;
+ int __T9;
+ int __T10;
+# 105 "ptxTest1.cu"
+ int __cuda_local_var_52642_13_non_const_tmprow;
+# 106 "ptxTest1.cu"
+ int __cuda_local_var_52643_13_non_const_tmpcol;
+# 108 "ptxTest1.cu"
+ int __cuda_local_var_52645_13_non_const_physical_row;
+# 109 "ptxTest1.cu"
+ int __cuda_local_var_52646_13_non_const_physical_col;
+# 111 "ptxTest1.cu"
+ int __cuda_local_var_52648_13_non_const_physical_col_swizzled;
+# 105 "ptxTest1.cu"
+__cuda_local_var_52642_13_non_const_tmprow = (((16 * tile_m) + __cuda_local_var_52630_9_non_const_logical_row) + m);
+# 106 "ptxTest1.cu"
+__cuda_local_var_52643_13_non_const_tmpcol = ((16 * tile_n) + __cuda_local_var_52630_22_non_const_logical_col);
+# 108 "ptxTest1.cu"
+__cuda_local_var_52645_13_non_const_physical_row = ((__cuda_local_var_52642_13_non_const_tmprow * 2) + (__cuda_local_var_52643_13_non_const_tmpcol / 32));
+# 109 "ptxTest1.cu"
+__cuda_local_var_52646_13_non_const_physical_col = (__cuda_local_var_52643_13_non_const_tmpcol % 32);
+# 111 "ptxTest1.cu"
+__cuda_local_var_52648_13_non_const_physical_col_swizzled = (((__T7 = __cuda_local_var_52645_13_non_const_physical_row) , (void)(__T8 = __cuda_local_var_52646_13_non_const_physical_col)) , (_Z13swizzle_floatii(__T7, __T8)));
+# 112 "ptxTest1.cu"
+if (__cuda_local_var_52629_9_non_const_idx == 1)
+# 112 "ptxTest1.cu"
+{
+# 113 "ptxTest1.cu"
+((__T9 = __cuda_local_var_52642_13_non_const_tmprow) , (void)(__T10 = __cuda_local_var_52643_13_non_const_tmpcol)) , (void)(printf(((const char *)"%d %d\n"), __T9, __T10));
+# 114 "ptxTest1.cu"
+}
+# 116 "ptxTest1.cu"
+(*((struct int4 *)(C + ((__cuda_local_var_52645_13_non_const_physical_row * 32) + __cuda_local_var_52648_13_non_const_physical_col_swizzled)))) = (*((struct int4 *)(c_frag + (m * 4))));
+# 117 "ptxTest1.cu"
+} } 
+# 118 "ptxTest1.cu"
+}}
+# 121 "ptxTest1.cu"
+___device__(static  __no_sc__) __inline__ __attribute__((__always_inline__)) void _Z13mma_m16n16k16P6__halfS0_Pf(
+# 121 "ptxTest1.cu"
+half *a_frag, 
+# 121 "ptxTest1.cu"
+half *b_frag, 
+# 121 "ptxTest1.cu"
+float *c_frag){
+# 121 "ptxTest1.cu"
+{
+# 123 "ptxTest1.cu"
+{
+# 123 "ptxTest1.cu"
+ int k;
+# 123 "ptxTest1.cu"
+k = 0;
+# 123 "ptxTest1.cu"
+for (; k < 16; k += 4)
+# 123 "ptxTest1.cu"
+{
+# 124 "ptxTest1.cu"
+__asm volatile("mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32 {%0, %1, %2, %3, %4, %5, %6, %7}, {%8, %9}, {%10, %11}, {%12, %13, %14, %15, %16" ", %17, %18, %19};\n" : "=f" (c_frag[0]), "=f" (c_frag[1]), "=f" (c_frag[4]), "=f" (c_frag[5]), "=f" (c_frag[2]), "=f" (c_frag[3]), "=f" (c_frag[6]), "=f" (c_frag[7]) : "r" (*((int *)(a_frag + k))), "r" (*((int *)(a_frag + (k + 2)))), "r" (*((int *)(b_frag + k))), "r" (*((int *)(b_frag + (k + 2)))), "f" (c_frag[0]), "f" (c_frag[1]), "f" (c_frag[4]), "f" (c_frag[5]), "f" (c_frag[2]), "f" (c_frag[3]), "f" (c_frag[6]), "f" (c_frag[7]));
+# 135 "ptxTest1.cu"
+} } 
+# 136 "ptxTest1.cu"
+}}
+# 138 "ptxTest1.cu"
+__global__ __var_used__ void _Z2k1P6__halfS0_Pf(
+# 138 "ptxTest1.cu"
+half *A, 
+# 138 "ptxTest1.cu"
+half *B, 
+# 138 "ptxTest1.cu"
+float *C){
+# 138 "ptxTest1.cu"
+{
+# 142 "ptxTest1.cu"
+ int __cuda_local_var_52679_15_const_g;
+# 144 "ptxTest1.cu"
+ int __cuda_local_var_52681_9_non_const_idx;
+# 171 "ptxTest1.cu"
+ half __cuda_local_var_52708_10_non_const_a_frag[16];
+# 172 "ptxTest1.cu"
+ half __cuda_local_var_52709_10_non_const_b_frag[16];
+# 173 "ptxTest1.cu"
+ float __cuda_local_var_52710_11_non_const_c_frag[8];
+# 142 "ptxTest1.cu"
+__cuda_local_var_52679_15_const_g = 8;
+# 144 "ptxTest1.cu"
+__cuda_local_var_52681_9_non_const_idx = ((int)(threadIdx.x));
+# 148 "ptxTest1.cu"
+{
+# 148 "ptxTest1.cu"
+ int i;
+# 148 "ptxTest1.cu"
+i = __cuda_local_var_52681_9_non_const_idx;
+# 148 "ptxTest1.cu"
+for (; i < 512; i += 32)
+# 148 "ptxTest1.cu"
+{  int __T11;
+ int __T12;
+# 149 "ptxTest1.cu"
+ int __cuda_local_var_52686_13_non_const_grow;
+# 150 "ptxTest1.cu"
+ int __cuda_local_var_52687_13_non_const_gcol;
+# 152 "ptxTest1.cu"
+ int __cuda_local_var_52689_13_non_const_srow;
+# 153 "ptxTest1.cu"
+ int __cuda_local_var_52690_13_non_const_scol;
+# 149 "ptxTest1.cu"
+__cuda_local_var_52686_13_non_const_grow = (i / 8);
+# 150 "ptxTest1.cu"
+__cuda_local_var_52687_13_non_const_gcol = ((i % 8) * 8);
+# 152 "ptxTest1.cu"
+__cuda_local_var_52689_13_non_const_srow = __cuda_local_var_52686_13_non_const_grow;
+# 153 "ptxTest1.cu"
+__cuda_local_var_52690_13_non_const_scol = (((__T11 = __cuda_local_var_52686_13_non_const_grow) , (void)(__T12 = __cuda_local_var_52687_13_non_const_gcol)) , (_Z12swizzle_halfii(__T11, __T12)));
+# 155 "ptxTest1.cu"
+(*((struct int4 *)((_ZZ2k1P6__halfS0_PfE1a) + ((__cuda_local_var_52689_13_non_const_srow * 64) + __cuda_local_var_52690_13_non_const_scol)))) = (*((struct int4 *)(A + ((__cuda_local_var_52686_13_non_const_grow * 64) + __cuda_local_var_52687_13_non_const_gcol))));
+# 156 "ptxTest1.cu"
+} }
+# 159 "ptxTest1.cu"
+{
+# 159 "ptxTest1.cu"
+ int i;
+# 159 "ptxTest1.cu"
+i = __cuda_local_var_52681_9_non_const_idx;
+# 159 "ptxTest1.cu"
+for (; i < 512; i += 32)
+# 159 "ptxTest1.cu"
+{  int __T13;
+ int __T14;
+# 160 "ptxTest1.cu"
+ int __cuda_local_var_52697_13_non_const_grow;
+# 161 "ptxTest1.cu"
+ int __cuda_local_var_52698_13_non_const_gcol;
+# 163 "ptxTest1.cu"
+ int __cuda_local_var_52700_13_non_const_srow;
+# 164 "ptxTest1.cu"
+ int __cuda_local_var_52701_13_non_const_scol;
+# 160 "ptxTest1.cu"
+__cuda_local_var_52697_13_non_const_grow = (i / 8);
+# 161 "ptxTest1.cu"
+__cuda_local_var_52698_13_non_const_gcol = ((i % 8) * 8);
+# 163 "ptxTest1.cu"
+__cuda_local_var_52700_13_non_const_srow = __cuda_local_var_52697_13_non_const_grow;
+# 164 "ptxTest1.cu"
+__cuda_local_var_52701_13_non_const_scol = (((__T13 = __cuda_local_var_52697_13_non_const_grow) , (void)(__T14 = __cuda_local_var_52698_13_non_const_gcol)) , (_Z12swizzle_halfii(__T13, __T14)));
+# 166 "ptxTest1.cu"
+(*((struct int4 *)((_ZZ2k1P6__halfS0_PfE1b) + ((__cuda_local_var_52700_13_non_const_srow * 64) + __cuda_local_var_52701_13_non_const_scol)))) = (*((struct int4 *)(B + ((__cuda_local_var_52697_13_non_const_grow * 64) + __cuda_local_var_52698_13_non_const_gcol))));
+# 167 "ptxTest1.cu"
+} }
+# 169 "ptxTest1.cu"
+__syncthreads();
+# 173 "ptxTest1.cu"
+memset((char *)&__cuda_local_var_52710_11_non_const_c_frag, 0,sizeof(__cuda_local_var_52710_11_non_const_c_frag));
+# 173 "ptxTest1.cu"
+__cuda_local_var_52710_11_non_const_c_frag[0] = (0.0F);
+# 174 "ptxTest1.cu"
+_Z11load_a_fragP6__halfS0_ii((_ZZ2k1P6__halfS0_PfE1a), (__cuda_local_var_52708_10_non_const_a_frag), 0, 0);
+# 175 "ptxTest1.cu"
+_Z11load_b_fragP6__halfS0_ii((_ZZ2k1P6__halfS0_PfE1b), (__cuda_local_var_52709_10_non_const_b_frag), 0, 0);
+# 176 "ptxTest1.cu"
+_Z13mma_m16n16k16P6__halfS0_Pf((__cuda_local_var_52708_10_non_const_a_frag), (__cuda_local_var_52709_10_non_const_b_frag), (__cuda_local_var_52710_11_non_const_c_frag));
+# 177 "ptxTest1.cu"
+_Z12store_c_fragPfS_ii((_ZZ2k1P6__halfS0_PfE1c), (__cuda_local_var_52710_11_non_const_c_frag), 0, 0);
+# 199 "ptxTest1.cu"
+if (__cuda_local_var_52681_9_non_const_idx == 0)
+# 199 "ptxTest1.cu"
+{
+# 200 "ptxTest1.cu"
+{
+# 200 "ptxTest1.cu"
+ int i;
+# 200 "ptxTest1.cu"
+i = 0;
+# 200 "ptxTest1.cu"
+for (; i < 16; ++i)
+# 200 "ptxTest1.cu"
+{
+# 201 "ptxTest1.cu"
+{
+# 201 "ptxTest1.cu"
+ int j;
+# 201 "ptxTest1.cu"
+j = 0;
+# 201 "ptxTest1.cu"
+for (; j < 16; ++j)
+# 201 "ptxTest1.cu"
+{  int __T15;
+ int __T16;
+# 202 "ptxTest1.cu"
+printf(((const char *)"%6.0f "), ((double)((_ZZ2k1P6__halfS0_PfE1c)[(((((i * 2) + (j / 32)) * 32) + (((__T15 = ((i * 2) + (j / 32))) , (void)(__T16 = (j % 32))) , (_Z13swizzle_floatii(__T15, __T16)))) + (j % 4))])));
+# 204 "ptxTest1.cu"
+} }
+# 205 "ptxTest1.cu"
+printf(((const char *)"\n"));
+# 206 "ptxTest1.cu"
+} }
+# 207 "ptxTest1.cu"
+} 
+# 208 "ptxTest1.cu"
+}}
+__asm__(".align 2");
+# 148 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+___device__(static  __no_sc__) __inline__ float _ZNK6__halfcvfEv( const struct __half *const this){
+# 148 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+{
+# 148 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+return _ZN42_INTERNAL_505faaf7_11_ptxTest1_cu_6f4ee62112__half2floatE6__half(((*(struct __half *)this)));
+# 148 "/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_fp16.hpp"
+}}

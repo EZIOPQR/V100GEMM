@@ -1,0 +1,25 @@
+	.headerflags	@"EF_CUDA_TEXMODE_UNIFIED EF_CUDA_64BIT_ADDRESS EF_CUDA_SM70 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM70)"
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text._Z2k1v              --------------------------
+	.section	.text._Z2k1v,"ax",@progbits
+	.sectionflags	@"SHF_BARRIERS=1"
+	.sectioninfo	@"SHI_REGISTERS=4"
+	.align	128
+        .global         _Z2k1v
+        .type           _Z2k1v,@function
+        .size           _Z2k1v,(.L_x_1 - _Z2k1v)
+        .other          _Z2k1v,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z2k1v:
+.text._Z2k1v:
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+        /*0010*/              @!PT SHFL.IDX PT, RZ, RZ, RZ, RZ ;
+        /*0020*/                   WARPSYNC 0xffffffff ;
+        /*0030*/                   WARPSYNC 0xffffffff ;
+        /*0040*/                   NOP ;
+        /*0050*/                   BAR.SYNC 0x0 ;
+        /*0060*/                   EXIT ;
+.L_x_0:
+        /*0070*/                   BRA `(.L_x_0);
+.L_x_1:
