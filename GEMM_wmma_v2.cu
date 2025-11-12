@@ -66,15 +66,10 @@ __device__ __forceinline__ void load_a_frag(half *A, half *a_frag, int tile_m, i
     row = swap01(row);
     row += rowBias;
 
-#pragma unroll
-    for(int k = 0; k < 1; ++k){
-        col = k * 8;
+    int srow = tile_m * 16 + row;
+    int scol = swizzle_half(srow, tile_k * 8);
 
-        int srow = tile_m * 16 + row;
-        int scol = swizzle_half(srow, tile_k * 8 + col);
-
-        *((int4 *)&a_frag[col]) = *((int4 *)(&A[srow * 64 + scol]));
-    }
+    *((int4 *)&a_frag[col]) = *((int4 *)(&A[srow * 64 + scol]));
 }
 
 __device__ __forceinline__ void load_b_frag(half *B, half *b_frag, int tile_n, int tile_k){
@@ -90,15 +85,10 @@ __device__ __forceinline__ void load_b_frag(half *B, half *b_frag, int tile_n, i
     row = swap12(row);
     row += colBias;
 
-#pragma unroll
-    for(int k = 0; k < 1; ++k){
-        col = k * 8;
+    int srow = tile_n * 16 + row;
+    int scol = swizzle_half(srow, tile_k * 8);
 
-        int srow = tile_n * 16 + row;
-        int scol = swizzle_half(srow, tile_k * 8 + col);
-
-        *((int4 *)&b_frag[col]) = *((int4 *)(&B[srow * 64 + scol]));
-    }
+    *((int4 *)&b_frag[col]) = *((int4 *)(&B[srow * 64 + scol]));
 }
 
 __device__ __forceinline__ void store_c_frag(int4 *C, float *c_frag, int tile_m, int tile_n){
