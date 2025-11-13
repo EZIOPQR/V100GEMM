@@ -68,6 +68,15 @@ __device__ __forceinline__ void load_a_frag(half *A, half *a_frag, int tile_m, i
 
     int srow = tile_m * 16 + row;
     int scol = swizzle_half(srow, tile_k * 8);
+    
+    if(tile_m == 1 && tile_k == 1 && blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.x / 32 == 3){
+        for(int i = 0; i < 32; ++i){
+            if(threadIdx.x % 32 == i){
+                printf("idx: %d, \tsrow: %d, \tscol: %d, \tbank: %d\n", threadIdx.x, srow, scol, scol / 2);
+            }
+            __syncthreads();
+        }
+    }
 
     *((int4 *)&a_frag[0]) = *((int4 *)(&A[srow * 64 + scol]));
 }
@@ -190,11 +199,9 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
     }
     __syncthreads();
 
-    __align__(16) half a_frag[2][TILE_PER_WARP_Y][8];
-    __align__(16) half b_frag[2][TILE_PER_WARP_X][8];
+    __align__(16) half a_frag[TILE_PER_WARP_Y][8];
+    __align__(16) half b_frag[TILE_PER_WARP_X][8];
     __align__(16) float c_frag[TILE_PER_WARP_Y][TILE_PER_WARP_X][8];
-    int loadRegIdx = 0;
-    int computeRegIdx = loadRegIdx ^ 1;
 
     
 #pragma unroll
@@ -234,26 +241,15 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
             }
         }
 
-        #pragma unroll
-        for(int y2 = 0; y2 < TILE_PER_WARP_Y; ++y2){
-            load_a_frag(&ATile_16[computeIdx * (MTileSize * KTileSize)], a_frag[computeRegIdx][y2], y * TILE_PER_WARP_Y + y2, 0);
-        }
-        #pragma unroll
-        for(int x2 = 0; x2 < TILE_PER_WARP_X; ++x2){
-            load_b_frag(&BTile_16[computeIdx * (NTileSize * KTileSize)], b_frag[computeRegIdx][x2], x * TILE_PER_WARP_X + x2, 0);
-        }
-
 #pragma unroll
         for(int kk = 0; kk < KTileSize / 8; ++kk){
-            if(kk < KTileSize / 8 - 1){
-                #pragma unroll
-                for(int y2 = 0; y2 < TILE_PER_WARP_Y; ++y2){
-                    load_a_frag(&ATile_16[computeIdx * (MTileSize * KTileSize)], a_frag[loadRegIdx][y2], y * TILE_PER_WARP_Y + y2, kk + 1);
-                }
-                #pragma unroll
-                for(int x2 = 0; x2 < TILE_PER_WARP_X; ++x2){
-                    load_b_frag(&BTile_16[computeIdx * (NTileSize * KTileSize)], b_frag[loadRegIdx][x2], x * TILE_PER_WARP_X + x2, kk + 1);
-                }
+            #pragma unroll
+            for(int y2 = 0; y2 < TILE_PER_WARP_Y; ++y2){
+                load_a_frag(&ATile_16[computeIdx * (MTileSize * KTileSize)], a_frag[y2], y * TILE_PER_WARP_Y + y2, kk);
+            }
+            #pragma unroll
+            for(int x2 = 0; x2 < TILE_PER_WARP_X; ++x2){
+                load_b_frag(&BTile_16[computeIdx * (NTileSize * KTileSize)], b_frag[x2], x * TILE_PER_WARP_X + x2, kk);
             }
 
             __syncwarp();
@@ -262,12 +258,10 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
             for(int y2 = 0; y2 < TILE_PER_WARP_Y; ++y2){
                 #pragma unroll
                 for(int x2 = 0; x2 < TILE_PER_WARP_X; ++x2){
-                    mma_m16n16k8(a_frag[computeRegIdx][y2], b_frag[computeRegIdx][x2], c_frag[y2][x2]);
+                    mma_m16n16k8(a_frag[y2], b_frag[x2], c_frag[y2][x2]);
                 }
             }
 
-            computeRegIdx ^= 1;
-            loadRegIdx ^= 1;
             __syncwarp();
         }
 
