@@ -29,7 +29,7 @@ using namespace nvcuda;
 
 
 __device__ __forceinline__ int swizzle_half(int row, int col){
-    const int g = sizeof(int4) / sizeof(half);
+    const int g = sizeof(int2) / sizeof(half);
     int tmprow = row % (64 / g);
     int tmpcol = col / g;
     int scol = (tmprow ^ tmpcol) * g;
@@ -59,26 +59,29 @@ __device__ __forceinline__ void load_a_frag(half *A, half *a_frag, int tile_m, i
 
     const int rowBias = (idx & (1 << 2)) << 1;
     const int hlflag = (idx & (1 << 4)) >> 2;
-    int row;
+    int row, col;
 
     // load A
     row = hlflag + (idx & mask2);
     row = swap01(row);
     row += rowBias;
 
-    int srow = tile_m * 16 + row;
-    int scol = swizzle_half(srow, tile_k * 8);
-    
-    if(tile_m == 1 && tile_k == 1 && blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.x / 32 == 3){
-        for(int i = 0; i < 32; ++i){
-            if(threadIdx.x % 32 == i){
-                printf("idx: %d, \tsrow: %d, \tscol: %d, \tbank: %d\n", threadIdx.x, srow, scol, scol / 2);
-            }
-            __syncthreads();
-        }
-    }
+    for(int k = 0; k < 2; k += 1){
+        col = k * 4;
+        int srow = tile_m * 16 + row;
+        int scol = swizzle_half(srow, tile_k * 8 + col);
+        
+        // if(tile_m == 0 && tile_k == 0 && blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.x / 32 == 0){
+        //     for(int i = 0; i < 32; ++i){
+        //         if(threadIdx.x % 32 == i){
+        //             printf("idx: %d, \tsrow: %d, \tscol: %d, \tbank: %d\n", threadIdx.x, srow, scol, scol / 2);
+        //         }
+        //         __syncthreads();
+        //     }
+        // }
 
-    *((int4 *)&a_frag[0]) = *((int4 *)(&A[srow * 64 + scol]));
+        *((int2 *)&a_frag[col]) = *((int2 *)(&A[srow * 64 + scol]));
+    }
 }
 
 __device__ __forceinline__ void load_b_frag(half *B, half *b_frag, int tile_n, int tile_k){
@@ -87,17 +90,20 @@ __device__ __forceinline__ void load_b_frag(half *B, half *b_frag, int tile_n, i
 
     const int colBias = (idx & (1 << 3));
     int hlflag = (idx & (1 << 4)) >> 2;
-    int row;
+    int row, col;
 
     // load B
     row = hlflag + (idx & mask2);
     row = swap12(row);
     row += colBias;
 
-    int srow = tile_n * 16 + row;
-    int scol = swizzle_half(srow, tile_k * 8);
+    for(int k = 0; k < 2; k += 1){
+        col = k * 4;
+        int srow = tile_n * 16 + row;
+        int scol = swizzle_half(srow, tile_k * 8 + col);
 
-    *((int4 *)&b_frag[0]) = *((int4 *)(&B[srow * 64 + scol]));
+        *((int2 *)&b_frag[col]) = *((int2 *)(&B[srow * 64 + scol]));
+    }
 }
 
 __device__ __forceinline__ void store_c_frag(int4 *C, float *c_frag, int tile_m, int tile_n){
@@ -161,14 +167,17 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
     __shared__ __align__(128) int4 ATile_128[2 * MTileSize * (KTileSize) * sizeof(half) / sizeof(int4)];
     __shared__ __align__(128) int4 BTile_128[2 * NTileSize * (KTileSize) * sizeof(half) / sizeof(int4)];
     __shared__ __align__(128) int4 CTile_128[MTileSize * (NTileSize) * sizeof(float) / sizeof(int4)];
+    int2 *ATile_64 = (int2*)ATile_128;
+    int2 *BTile_64 = (int2*)BTile_128;
+
     half *ATile_16 = (half*)ATile_128;
     half *BTile_16 = (half*)BTile_128;
     float *CTile_32 = (float*)CTile_128;
 
-    const int ld_a_num = MTileSize * KTileSize * sizeof(half) / sizeof(int4) / WARP_SIZE;
-    const int ld_b_num = NTileSize * KTileSize * sizeof(half) / sizeof(int4) / WARP_SIZE;
-    int4 ld_a_reg[ld_a_num];
-    int4 ld_b_reg[ld_b_num];
+    const int ld_a_num = MTileSize * KTileSize * sizeof(half) / sizeof(int2) / WARP_SIZE;
+    const int ld_b_num = NTileSize * KTileSize * sizeof(half) / sizeof(int2) / WARP_SIZE;
+    int2 ld_a_reg[ld_a_num];
+    int2 ld_b_reg[ld_b_num];
 
     int computeIdx = 0;
     int loadIdx = computeIdx ^ 1;
@@ -176,26 +185,26 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
     // preload A and B tiles
     // load A tile
 #pragma unroll
-    for(int i = idx; i < MTileSize * KTileSize * sizeof(half) / sizeof(int4); i += WARP_SIZE * COMPUTE_WARP_NUM){
-        int m = i / (KTileSize * sizeof(half) / sizeof(int4));
-        int k2 = (i % (KTileSize * sizeof(half) / sizeof(int4))) * (sizeof(int4) / sizeof(half));
+    for(int i = idx; i < MTileSize * KTileSize * sizeof(half) / sizeof(int2); i += WARP_SIZE * COMPUTE_WARP_NUM){
+        int m = i / (KTileSize * sizeof(half) / sizeof(int2));
+        int k2 = (i % (KTileSize * sizeof(half) / sizeof(int2))) * (sizeof(int2) / sizeof(half));
 
         int r = row + m;
         int c = 0 + k2;
         // *((int4*)&ATile[computeIdx][m][k2]) = *((int4*)&A[r * K + c]);
-        ATile_128[(computeIdx * (MTileSize * (KTileSize)) + (m * (KTileSize) + swizzle_half(m, k2))) >> 3] = *((int4*)&A[r * K + c]);
+        *((int2*)&ATile_64[(computeIdx * (MTileSize * (KTileSize)) + (m * (KTileSize) + swizzle_half(m, k2))) >> 2]) = *((int2*)&A[r * K + c]);
     }
 
     // load B tile
 #pragma unroll
-    for(int i = idx; i < NTileSize * KTileSize * sizeof(half) / sizeof(int4); i += WARP_SIZE * COMPUTE_WARP_NUM){
-        int n = i / (KTileSize * sizeof(half) / sizeof(int4));
-        int k2 = (i % (KTileSize * sizeof(half) / sizeof(int4))) * (sizeof(int4) / sizeof(half));
+    for(int i = idx; i < NTileSize * KTileSize * sizeof(half) / sizeof(int2); i += WARP_SIZE * COMPUTE_WARP_NUM){
+        int n = i / (KTileSize * sizeof(half) / sizeof(int2));
+        int k2 = (i % (KTileSize * sizeof(half) / sizeof(int2))) * (sizeof(int2) / sizeof(half));
 
         int r = col + n;
         int c = 0 + k2;
         // *((int4*)&BTile[computeIdx][n][k2]) = *((int4*)&B[r * K + c]);
-        BTile_128[(computeIdx * (NTileSize * (KTileSize)) + (n * (KTileSize) + swizzle_half(n, k2))) >> 3] = *((int4*)&B[r * K + c]);
+        *((int2*)&BTile_64[(computeIdx * (NTileSize * (KTileSize)) + (n * (KTileSize) + swizzle_half(n, k2))) >> 2]) = *((int2*)&B[r * K + c]);
     }
     __syncthreads();
 
@@ -219,25 +228,25 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
     for(int k = 0; k < K; k += KTileSize){
         if(k + KTileSize < K){
             #pragma unroll
-            for(int i = idx, t = 0; i < MTileSize * KTileSize * sizeof(half) / sizeof(int4); i += WARP_SIZE * COMPUTE_WARP_NUM, ++t){
-                int m = i / (KTileSize * sizeof(half) / sizeof(int4));
-                int k2 = (i % (KTileSize * sizeof(half) / sizeof(int4))) * (sizeof(int4) / sizeof(half));
+            for(int i = idx, t = 0; i < MTileSize * KTileSize * sizeof(half) / sizeof(int2); i += WARP_SIZE * COMPUTE_WARP_NUM, ++t){
+                int m = i / (KTileSize * sizeof(half) / sizeof(int2));
+                int k2 = (i % (KTileSize * sizeof(half) / sizeof(int2))) * (sizeof(int2) / sizeof(half));
 
                 int r = row + m;
                 int c = k + KTileSize + k2;
 
-                ld_a_reg[t] = *((int4*)&A[r * K + c]);
+                ld_a_reg[t] = *((int2*)&A[r * K + c]);
             }
 
             #pragma unroll
-            for(int i = idx, t = 0; i < NTileSize * KTileSize * sizeof(half) / sizeof(int4); i += WARP_SIZE * COMPUTE_WARP_NUM, ++t){
-                int n = i / (KTileSize * sizeof(half) / sizeof(int4));
-                int k2 = (i % (KTileSize * sizeof(half) / sizeof(int4))) * (sizeof(int4) / sizeof(half));
+            for(int i = idx, t = 0; i < NTileSize * KTileSize * sizeof(half) / sizeof(int2); i += WARP_SIZE * COMPUTE_WARP_NUM, ++t){
+                int n = i / (KTileSize * sizeof(half) / sizeof(int2));
+                int k2 = (i % (KTileSize * sizeof(half) / sizeof(int2))) * (sizeof(int2) / sizeof(half));
 
                 int r = col + n;
                 int c = k + KTileSize + k2;
                 
-                ld_b_reg[t] = *((int4*)&B[r * K + c]);
+                ld_b_reg[t] = *((int2*)&B[r * K + c]);
             }
         }
 
@@ -267,19 +276,19 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
 
         if(k + KTileSize < K){
             #pragma unroll
-            for(int i = idx, t = 0; i < MTileSize * KTileSize * sizeof(half) / sizeof(int4); i += WARP_SIZE * COMPUTE_WARP_NUM, ++t){
-                int m = i / (KTileSize * sizeof(half) / sizeof(int4));
-                int k2 = (i % (KTileSize * sizeof(half) / sizeof(int4))) * (sizeof(int4) / sizeof(half));
+            for(int i = idx, t = 0; i < MTileSize * KTileSize * sizeof(half) / sizeof(int2); i += WARP_SIZE * COMPUTE_WARP_NUM, ++t){
+                int m = i / (KTileSize * sizeof(half) / sizeof(int2));
+                int k2 = (i % (KTileSize * sizeof(half) / sizeof(int2))) * (sizeof(int2) / sizeof(half));
 
-                ATile_128[(loadIdx * (MTileSize * (KTileSize)) + (m * (KTileSize) + swizzle_half(m, k2))) >> 3] = ld_a_reg[t];
+                *((int2*)&ATile_64[(loadIdx * (MTileSize * (KTileSize)) + (m * (KTileSize) + swizzle_half(m, k2))) >> 2]) = ld_a_reg[t];
             }
 
             #pragma unroll
-            for(int i = idx, t = 0; i < NTileSize * KTileSize * sizeof(half) / sizeof(int4); i += WARP_SIZE * COMPUTE_WARP_NUM, ++t){
-                int n = i / (KTileSize * sizeof(half) / sizeof(int4));
-                int k2 = (i % (KTileSize * sizeof(half) / sizeof(int4))) * (sizeof(int4) / sizeof(half));
+            for(int i = idx, t = 0; i < NTileSize * KTileSize * sizeof(half) / sizeof(int2); i += WARP_SIZE * COMPUTE_WARP_NUM, ++t){
+                int n = i / (KTileSize * sizeof(half) / sizeof(int2));
+                int k2 = (i % (KTileSize * sizeof(half) / sizeof(int2))) * (sizeof(int2) / sizeof(half));
                 
-                BTile_128[(loadIdx * (NTileSize * (KTileSize)) + (n * (KTileSize) + swizzle_half(n, k2))) >> 3] = ld_b_reg[t];
+                *((int2*)&BTile_64[(loadIdx * (NTileSize * (KTileSize)) + (n * (KTileSize) + swizzle_half(n, k2))) >> 2]) = ld_b_reg[t];
             }
 
             __syncthreads();
