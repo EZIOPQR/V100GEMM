@@ -15,7 +15,7 @@ using namespace nvcuda;
 
 #define TILE_PER_BLOCK_Y 4
 #define TILE_PER_BLOCK_X 4
-#define TILE_PER_WARP_Y 1
+#define TILE_PER_WARP_Y 2
 #define TILE_PER_WARP_X 2
 #define WARP_PER_BLOCK_Y (TILE_PER_BLOCK_Y / TILE_PER_WARP_Y)
 #define WARP_PER_BLOCK_X (TILE_PER_BLOCK_X / TILE_PER_WARP_X)
