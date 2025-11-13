@@ -59,26 +59,19 @@ __device__ __forceinline__ void load_a_frag(half *A, half *a_frag, int tile_m, i
 
     const int rowBias = (idx & (1 << 2)) << 1;
     const int hlflag = (idx & (1 << 4)) >> 2;
-    int row;
+    int row, col;
 
     // load A
     row = hlflag + (idx & mask2);
     row = swap01(row);
     row += rowBias;
+    for(int k = 0; k < 2; ++k){
+        col = k * 8;
+        int srow = tile_m * 16 + row;
+        int scol = swizzle_half(srow, tile_k * 16 + col);
 
-    int srow = tile_m * 16 + row;
-    int scol = swizzle_half(srow, tile_k * 8);
-    
-    if(tile_m == 1 && tile_k == 1 && blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.x / 32 == 3){
-        for(int i = 0; i < 32; ++i){
-            if(threadIdx.x % 32 == i){
-                printf("idx: %d, \tsrow: %d, \tscol: %d, \tbank: %d\n", threadIdx.x, srow, scol, scol / 2);
-            }
-            __syncthreads();
-        }
+        *((int4 *)&a_frag[col]) = *((int4 *)(&A[srow * 64 + scol]));
     }
-
-    *((int4 *)&a_frag[0]) = *((int4 *)(&A[srow * 64 + scol]));
 }
 
 __device__ __forceinline__ void load_b_frag(half *B, half *b_frag, int tile_n, int tile_k){
@@ -87,17 +80,20 @@ __device__ __forceinline__ void load_b_frag(half *B, half *b_frag, int tile_n, i
 
     const int colBias = (idx & (1 << 3));
     int hlflag = (idx & (1 << 4)) >> 2;
-    int row;
+    int row, col;
 
     // load B
     row = hlflag + (idx & mask2);
     row = swap12(row);
     row += colBias;
 
-    int srow = tile_n * 16 + row;
-    int scol = swizzle_half(srow, tile_k * 8);
+    for(int k = 0; k < 2; ++k){
+        col = k * 8;
+        int srow = tile_n * 16 + row;
+        int scol = swizzle_half(srow, tile_k * 16 + col);
 
-    *((int4 *)&b_frag[0]) = *((int4 *)(&B[srow * 64 + scol]));
+        *((int4 *)&b_frag[col]) = *((int4 *)(&B[srow * 64 + scol]));
+    }
 }
 
 __device__ __forceinline__ void store_c_frag(int4 *C, float *c_frag, int tile_m, int tile_n){
@@ -130,10 +126,10 @@ __device__ __forceinline__ void store_c_frag(int4 *C, float *c_frag, int tile_m,
 }
 
 
-__device__ __forceinline__ void mma_m16n16k8(half *a_frag, half *b_frag, float *c_frag){
+__device__ __forceinline__ void mma_m16n16k16(half *a_frag, half *b_frag, float *c_frag){
     // mma
 #pragma unroll
-    for(int k = 0; k < 8; k += 4){
+    for(int k = 0; k < 16; k += 4){
         asm volatile(
             "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32 "
             "{%0, %1, %2, %3, %4, %5, %6, %7}, "
@@ -199,8 +195,8 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
     }
     __syncthreads();
 
-    __align__(16) half a_frag[TILE_PER_WARP_Y][8];
-    __align__(16) half b_frag[TILE_PER_WARP_X][8];
+    __align__(16) half a_frag[TILE_PER_WARP_Y][16];
+    __align__(16) half b_frag[TILE_PER_WARP_X][16];
     __align__(16) float c_frag[TILE_PER_WARP_Y][TILE_PER_WARP_X][8];
 
     
@@ -242,7 +238,7 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
         }
 
 #pragma unroll
-        for(int kk = 0; kk < KTileSize / 8; ++kk){
+        for(int kk = 0; kk < KTileSize / 16; ++kk){
             #pragma unroll
             for(int y2 = 0; y2 < TILE_PER_WARP_Y; ++y2){
                 load_a_frag(&ATile_16[computeIdx * (MTileSize * KTileSize)], a_frag[y2], y * TILE_PER_WARP_Y + y2, kk);
@@ -258,7 +254,7 @@ __global__ void MM_kernel(int M, int N, int K, half *A, half *B, float *C){
             for(int y2 = 0; y2 < TILE_PER_WARP_Y; ++y2){
                 #pragma unroll
                 for(int x2 = 0; x2 < TILE_PER_WARP_X; ++x2){
-                    mma_m16n16k8(a_frag[y2], b_frag[x2], c_frag[y2][x2]);
+                    mma_m16n16k16(a_frag[y2], b_frag[x2], c_frag[y2][x2]);
                 }
             }
 
